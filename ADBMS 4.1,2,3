@@ -1,0 +1,171 @@
+#Practice 1
+DROP TABLE IF EXISTS FeePayments;
+
+CREATE TABLE FeePayments (
+    payment_id INT PRIMARY KEY,
+    student_name VARCHAR(100) NOT NULL,
+    amount DECIMAL(10,2) CHECK (amount > 0),
+    payment_date DATE NOT NULL
+);
+
+START TRANSACTION;
+
+INSERT INTO FeePayments (payment_id, student_name, amount, payment_date) VALUES
+(1, 'Ashish', 5000.00, '2024-06-01'),
+(2, 'Smaran', 4500.00, '2024-06-02'),
+(3, 'Vaibhav', 5500.00, '2024-06-03');
+
+COMMIT;
+
+SELECT * FROM FeePayments;
+
+START TRANSACTION;
+
+INSERT INTO FeePayments (payment_id, student_name, amount, payment_date)
+VALUES (4, 'Kiran', 6000.00, '2024-06-04');
+
+INSERT INTO FeePayments (payment_id, student_name, amount, payment_date)
+VALUES (1, 'Ashish', -2000.00, '2024-06-05');
+
+ROLLBACK;
+
+SELECT * FROM FeePayments;
+
+START TRANSACTION;
+
+INSERT INTO FeePayments (payment_id, student_name, amount, payment_date)
+VALUES (5, 'Rohit', 4000.00, '2024-06-06');
+
+INSERT INTO FeePayments (payment_id, student_name, amount, payment_date)
+VALUES (6, NULL, 3000.00, '2024-06-07');
+
+ROLLBACK;
+
+SELECT * FROM FeePayments;
+
+
+INSERT INTO FeePayments (payment_id, student_name, amount, payment_date)
+VALUES (7, 'Ankit', 7000.00, '2024-06-08');
+COMMIT;
+
+SELECT * FROM FeePayments;
+
+#PARTICAL 2
+
+DROP TABLE IF EXISTS StudentEnrollments;
+
+CREATE TABLE StudentEnrollments (
+    enrollment_id INT AUTO_INCREMENT PRIMARY KEY,
+    student_name VARCHAR(100) NOT NULL,
+    course_id VARCHAR(10) NOT NULL,
+    enrollment_date DATE NOT NULL,
+    CONSTRAINT unique_enrollment UNIQUE (student_name, course_id)
+);
+
+INSERT INTO StudentEnrollments (student_name, course_id, enrollment_date) VALUES
+('Ashish', 'CSE101', '2024-07-01'),
+('Smaran', 'CSE102', '2024-07-01'),
+('Vaibhav', 'CSE101', '2024-07-01');
+
+START TRANSACTION;
+INSERT IGNORE INTO StudentEnrollments (student_name, course_id, enrollment_date)
+VALUES ('Ashish', 'CSE101', CURDATE());
+COMMIT;
+
+START TRANSACTION;
+INSERT IGNORE INTO StudentEnrollments (student_name, course_id, enrollment_date)
+VALUES ('Ashish', 'CSE101', CURDATE());
+COMMIT;
+
+SELECT * FROM StudentEnrollments;
+
+
+INSERT INTO StudentEnrollments (student_name, course_id, enrollment_date)
+VALUES ('Ashish', 'CSE101', '2024-08-01')
+ON DUPLICATE KEY UPDATE enrollment_date=VALUES(enrollment_date);
+
+SELECT * FROM StudentEnrollments;
+
+
+#Practice 2
+
+DROP TABLE IF EXISTS StudentEnrollments;
+
+CREATE TABLE StudentEnrollments (
+    enrollment_id INT AUTO_INCREMENT PRIMARY KEY,
+    student_name VARCHAR(100) NOT NULL,
+    course_id VARCHAR(10) NOT NULL,
+    enrollment_date DATE NOT NULL,
+    CONSTRAINT unique_enrollment UNIQUE (student_name, course_id)
+);
+
+INSERT INTO StudentEnrollments (student_name, course_id, enrollment_date) VALUES
+('Ashish', 'CSE101', '2024-07-01'),
+('Smaran', 'CSE102', '2024-07-01'),
+('Vaibhav', 'CSE101', '2024-07-01');
+
+START TRANSACTION;
+INSERT IGNORE INTO StudentEnrollments (student_name, course_id, enrollment_date)
+VALUES ('Ashish', 'CSE101', CURDATE());
+COMMIT;
+
+START TRANSACTION;
+INSERT IGNORE INTO StudentEnrollments (student_name, course_id, enrollment_date)
+VALUES ('Ashish', 'CSE101', CURDATE());
+COMMIT;
+
+SELECT * FROM StudentEnrollments;
+
+
+INSERT INTO StudentEnrollments (student_name, course_id, enrollment_date)
+VALUES ('Ashish', 'CSE101', '2024-08-01')
+ON DUPLICATE KEY UPDATE enrollment_date=VALUES(enrollment_date);
+
+SELECT * FROM StudentEnrollments;
+
+#Pratice 3
+
+
+DROP TABLE IF EXISTS StudentEnrollments;
+CREATE TABLE StudentEnrollments (
+    student_id INT PRIMARY KEY,
+    student_name VARCHAR(100),
+    course_id VARCHAR(10),
+    enrollment_date DATE
+);
+
+INSERT INTO StudentEnrollments VALUES
+(1, 'Ashish', 'CSE101', '2024-06-01'),
+(2, 'Smaran', 'CSE102', '2024-06-01'),
+(3, 'Vaibhav', 'CSE103', '2024-06-01');
+
+START TRANSACTION;
+UPDATE StudentEnrollments SET enrollment_date = '2024-07-01' WHERE student_id = 1;
+
+START TRANSACTION;
+UPDATE StudentEnrollments SET enrollment_date = '2024-07-02' WHERE student_id = 2;
+
+UPDATE StudentEnrollm
+UPDATE StudentEnrollments SET enrollment_date = '2024-07-06' WHERE student_id = 1;
+
+
+ROLLBACK;
+
+SET SESSION TRANSACTION ISOLATION LEVEL REPEATABLE READ;
+START TRANSACTION;
+SELECT enrollment_date FROM StudentEnrollments WHERE student_id = 1;
+
+START TRANSACTION;
+UPDATE StudentEnrollments SET enrollment_date = '2024-07-10' WHERE student_id = 1;
+COMMIT;
+
+SELECT enrollment_date FROM StudentEnrollments WHERE student_id = 1;
+
+COMMIT;
+SELECT enrollment_date FROM StudentEnrollments WHERE student_id = 1;
+
+SELECT * FROM StudentEnrollments WHERE student_id = 1 FOR UPDATE;
+TABLE READ;
+START TRANSACTION;
+SELECT * FROM StudentEnrollments WHERE student_id = 1;
+
